@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zippto Night Owl — contribution margin dashboard</title>
+<style>
+  :root{
+    --ink:#101828; --muted:#5b6b82; --line:#e3e8ef; --navy:#0f2a4a;
+    --red:#b42318; --redbg:#fef3f2; --green:#0a7a4b; --blue:#1f5fa8; --amber:#b54708;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#f7f9fc;color:var(--ink);
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       font-size:15px;line-height:1.5}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+  header h1{font-size:26px;margin:0 0 6px;color:var(--navy);letter-spacing:-.2px}
+  header .sub{color:var(--muted);font-size:14px}
+  .headline{margin:22px 0 0;background:var(--navy);color:#fff;border-radius:10px;padding:22px 24px}
+  .headline .big{font-size:21px;line-height:1.4;margin:0 0 8px;font-weight:600}
+  .headline .big b{color:#ffd7a8}
+  .headline p{margin:0;color:#c9d6e6;font-size:14px}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 0}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .kpi .lab{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+  .kpi .val{font-size:22px;font-weight:650;margin-top:4px;font-variant-numeric:tabular-nums}
+  .kpi .note{font-size:12px;color:var(--muted);margin-top:2px}
+  .neg{color:var(--red)} .pos{color:var(--green)}
+  section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:18px 0 0}
+  section h2{font-size:16px;margin:0 0 2px;color:var(--navy)}
+  section .desc{color:var(--muted);font-size:13px;margin:0 0 14px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:760px){.two{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+  svg{display:block;width:100%;height:auto;overflow:visible}
+  .axis{stroke:#cfd8e3;stroke-width:1}
+  .zero{stroke:#8fa1b8;stroke-width:1.4}
+  .glabel{font-size:11px;fill:#5b6b82}
+  .vlabel{font-size:11.5px;fill:#101828;font-weight:600}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+  th{text-align:left;font-weight:600;color:var(--navy);border-bottom:1px solid var(--line);padding:7px 8px}
+  td{padding:7px 8px;border-bottom:1px solid #f1f4f8;font-variant-numeric:tabular-nums}
+  td.num{text-align:right}
+  .how{background:#f4f7fb;border:1px solid #dce5f0;border-radius:10px;padding:18px 22px;margin:18px 0 0}
+  .how h2{font-size:15px;margin:0 0 10px;color:var(--navy)}
+  .how ul{margin:0;padding-left:20px}
+  .how li{margin-bottom:7px;font-size:13.5px;color:#33445c}
+  footer{color:var(--muted);font-size:12.5px;margin-top:22px;text-align:center}
+  code{background:#eef2f7;padding:1px 5px;border-radius:4px;font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Zippto Night Owl — does late-night delivery make or lose money?</h1>
+    <div class="sub">India AI Open · Round 2 · Data Analyst (Gen AI) · Build &nbsp;|&nbsp; contribution margin on cleaned orders, 28 Sep – 22 Nov 2026</div>
+  </header>
+
+  <div class="headline">
+    <p class="big">Night delivery loses <b>₹21.52 per order</b> while the rest of the day makes <b>₹97.17</b>. Over the eight weeks since launch that is <b>₹6.31 lakh</b> of contribution margin lost, and the loss is not shrinking.</p>
+    <p>It is not only the free-delivery subsidy: customers who paid the delivery fee still lost ₹8.31 on every night order. Two cities, Hyderabad and Gurugram, carry most of the damage.</p>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="lab">Night orders</div><div class="val">29,343</div><div class="note">16.89% of orders since launch</div></div>
+    <div class="kpi"><div class="lab">Night margin / order</div><div class="val neg">−₹21.52</div><div class="note">day: ₹97.17</div></div>
+    <div class="kpi"><div class="lab">Night total margin</div><div class="val neg">−₹6,31,513</div><div class="note">8 weeks since launch</div></div>
+    <div class="kpi"><div class="lab">Refund rate</div><div class="val">3.71%</div><div class="note">night vs 1.66% day</div></div>
+    <div class="kpi"><div class="lab">On-time</div><div class="val">80.31%</div><div class="note">night vs 66.58% day</div></div>
+    <div class="kpi"><div class="lab">Free-delivery lift</div><div class="val">+14.92%</div><div class="note">night orders per assigned user</div></div>
+  </div>
+
+  <section>
+    <h2>Contribution margin per order: night vs day</h2>
+    <p class="desc">Net revenue after discounts, minus packaging, rider cost for that hour, and that order's share of the ₹2,300 night store cost.</p>
+    <div class="two">
+      <div><svg id="c1" viewBox="0 0 460 260" role="img" aria-label="Margin per order, night versus day"></svg></div>
+      <div><svg id="c2" viewBox="0 0 460 260" role="img" aria-label="Night margin per order by experiment group"></svg></div>
+    </div>
+    <table>
+      <tr><th>Segment</th><th class="num">Orders</th><th class="num">Margin per order</th><th class="num">Total margin</th></tr>
+      <tr><td>Night, control (paid ₹25 delivery fee)</td><td class="num">13,589</td><td class="num neg">−₹8.31</td><td class="num neg">−₹1,12,925</td></tr>
+      <tr><td>Night, free delivery</td><td class="num">15,754</td><td class="num neg">−₹32.91</td><td class="num neg">−₹5,18,588</td></tr>
+      <tr><td>All night</td><td class="num">29,343</td><td class="num neg">−₹21.52</td><td class="num neg">−₹6,31,513</td></tr>
+      <tr><td>Rest of day</td><td class="num">144,383</td><td class="num pos">₹97.17</td><td class="num pos">₹1,40,33,089</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Night margin per order by city</h2>
+    <p class="desc">Every city loses money at night, but the size of the loss is not the same story. Hyderabad and Gurugram lose more than ₹50 an order.</p>
+    <svg id="c3" viewBox="0 0 1000 220" role="img" aria-label="Night margin per order by city"></svg>
+  </section>
+
+  <section>
+    <h2>The loss is one band, not the whole night shift</h2>
+    <p class="desc">Margin per order by IST hour band. Everything outside 00:00–04:00 is healthy, which is why the fix can be surgical.</p>
+    <svg id="c4" viewBox="0 0 1000 300" role="img" aria-label="Margin per order by hour band"></svg>
+    <table>
+      <tr><th>Hour band (IST)</th><th class="num">Orders</th><th class="num">Margin per order</th><th class="num">Total margin</th></tr>
+      <tr><td>00:00–04:00</td><td class="num">29,343</td><td class="num neg">−₹21.52</td><td class="num neg">−₹6,31,513</td></tr>
+      <tr><td>04:00–08:00</td><td class="num">4,329</td><td class="num pos">₹98.44</td><td class="num pos">₹4,26,167</td></tr>
+      <tr><td>08:00–12:00</td><td class="num">26,216</td><td class="num pos">₹97.48</td><td class="num pos">₹25,55,447</td></tr>
+      <tr><td>12:00–16:00</td><td class="num">30,504</td><td class="num pos">₹98.88</td><td class="num pos">₹30,16,194</td></tr>
+      <tr><td>16:00–20:00</td><td class="num">43,957</td><td class="num pos">₹97.48</td><td class="num pos">₹42,84,814</td></tr>
+      <tr><td>20:00–24:00</td><td class="num">39,377</td><td class="num pos">₹95.17</td><td class="num pos">₹37,47,692</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Is it a habit or a leak? Eight weeks of night margin</h2>
+    <p class="desc">If night were a novelty problem, the loss would shrink as the habit formed. It does not: night margin per order sits between −₹19 and −₹24 every week since launch.</p>
+    <svg id="c5" viewBox="0 0 1000 280" role="img" aria-label="Night margin per order by week"></svg>
+  </section>
+
+  <section>
+    <h2>Free delivery bought volume, not profit</h2>
+    <p class="desc">Night orders per assigned user, free-delivery group versus control, since launch. The lift is real at +14.92%, but each added night order loses money, so the subsidy scales the loss rather than the business.</p>
+    <svg id="c6" viewBox="0 0 1000 240" role="img" aria-label="Night orders per assigned user by group"></svg>
+    <table>
+      <tr><th>Group</th><th class="num">Assigned users</th><th class="num">Night orders</th><th class="num">Night orders per user</th><th class="num">Margin per night order</th></tr>
+      <tr><td>Control</td><td class="num">20,902</td><td class="num">13,589</td><td class="num">0.650</td><td class="num neg">−₹8.31</td></tr>
+      <tr><td>Free delivery</td><td class="num">21,098</td><td class="num">15,754</td><td class="num">0.747</td><td class="num neg">−₹32.91</td></tr>
+      <tr><td>Lift</td><td class="num">—</td><td class="num">—</td><td class="num pos">+14.92%</td><td class="num">—</td></tr>
+    </table>
+    <p class="desc" style="margin-top:12px">No halo effect in the data: night customers place 3.98 day orders each, non-night customers 3.97. Night is not buying loyalty that pays back in the day.</p>
+  </section>
+
+  <div class="how">
+    <h2>How this was computed</h2>
+    <ul>
+      <li><b>Basis:</b> <code>orders.csv</code>, 340,249 raw rows, cleaned to <b>316,981 delivered orders</b>. Comparisons use the <b>173,726 orders since launch</b> (on or after 28 Sep 2026, 00:00 IST), per the case definitions.</li>
+      <li><b>Night</b> means 00:00–04:00 IST. Timestamps are mixed in the raw file: <code>app</code> rows are already IST, <code>legacy_pos</code> rows are UTC and were shifted +5:30 before the hour was taken.</li>
+      <li><b>Cleaning:</b> 13 city spellings collapsed to 4 cities, 3,702 duplicate order rows removed, 917 test orders removed, refunds kept as separate negative rows (no refund <code>order_id</code> appears among delivered orders).</li>
+      <li><b>Net revenue</b> = 22% of (GMV − discount) + delivery fee, from <code>cost_sheet.json</code>. A discount therefore costs 22 paise per rupee, not one rupee.</li>
+      <li><b>Costs:</b> ₹7 packaging per order; rider cost per order from <code>cost_rider_by_hour.csv</code> for that IST hour (₹58 at 00:00–04:00, ₹42 at 04:00–06:00 and 22:00–24:00, ₹34 otherwise); ₹2,300 per store-night spread across that store-night's orders, for the 16 night-enabled stores only.</li>
+      <li><b>Store-nights:</b> the grid is 16 stores × 56 nights = <b>896 store-nights</b>, and every one of them had at least one order, so no unabsorbed night store cost exists in this period.</li>
+      <li><b>Experiment:</b> <code>experiment_assignment.csv</code>, 42,000 assigned users, all assigned 28 Sep. Denominator is assigned users, not users who ordered.</li>
+    </ul>
+  </div>
+
+  <footer>Zippto Night Owl · built from the Round 2 dataset · numbers regenerate from the notebook in this repository</footer>
+</div>
+
+<script>
+// Small hand-drawn chart helpers. No libraries, so nothing can fail to load.
+const fmt = n => (n < 0 ? "−₹" : "₹") + Math.abs(n).toFixed(2);
+
+function bars(id, data, opts) {
+  opts = opts || {};
+  const svg = document.getElementById(id);
+  const W = svg.viewBox.baseVal.width, H = svg.viewBox.baseVal.height;
+  const padL = 54, padR = 16, padT = 26, padB = 46;
+  const iw = W - padL - padR, ih = H - padT - padB;
+  const vals = data.map(d => d.v);
+  const maxV = Math.max(0, ...vals), minV = Math.min(0, ...vals);
+  const span = (maxV - minV) || 1;
+  const y = v => padT + ih - ((v - minV) / span) * ih;
+  const bw = iw / data.length;
+  let s = "";
+  // gridlines
+  const ticks = opts.ticks || 4;
+  for (let i = 0; i <= ticks; i++) {
+    const v = minV + (span * i) / ticks, yy = y(v);
+    s += `<line class="axis" x1="${padL}" y1="${yy}" x2="${W - padR}" y2="${yy}"/>`;
+    s += `<text class="glabel" x="${padL - 8}" y="${yy + 4}" text-anchor="end">${opts.decimals ? v.toFixed(opts.decimals) : Math.round(v)}</text>`;
+  }
+  // zero line
+  s += `<line class="zero" x1="${padL}" y1="${y(0)}" x2="${W - padR}" y2="${y(0)}"/>`;
+  data.forEach((d, i) => {
+    const x = padL + i * bw + bw * 0.18, w = bw * 0.64;
+    const top = Math.min(y(d.v), y(0)), h = Math.abs(y(d.v) - y(0));
+    const fill = d.c || (d.v < 0 ? "#b42318" : "#1f5fa8");
+    s += `<rect x="${x}" y="${top}" width="${w}" height="${h}" rx="3" fill="${fill}"/>`;
+    s += `<text class="vlabel" x="${x + w / 2}" y="${d.v < 0 ? y(0) - 8 : top - 7}" text-anchor="middle" fill="${d.v < 0 ? "#b42318" : "#101828"}">${d.lab || (opts.money === false ? d.v.toFixed(opts.decimals || 2) : fmt(d.v))}</text>`;
+    s += `<text class="glabel" x="${x + w / 2}" y="${H - padB + 18}" text-anchor="middle">${d.k}</text>`;
+    if (d.k2) s += `<text class="glabel" x="${x + w / 2}" y="${H - padB + 32}" text-anchor="middle">${d.k2}</text>`;
+  });
+  svg.innerHTML = s;
+}
+
+function hbars(id, data) {
+  const svg = document.getElementById(id);
+  const W = svg.viewBox.baseVal.width, H = svg.viewBox.baseVal.height;
+  const padL = 110, padR = 90, padT = 14, rowH = 44;
+  const iw = W - padL - padR;
+  const minV = Math.min(0, ...data.map(d => d.v));
+  const span = (0 - minV) || 1;
+  const zeroX = padL + (0 - minV) / span * iw * 0 + (0 - minV) / span * iw;
+  const x = v => padL + ((v - minV) / span) * iw;
+  let s = `<line class="zero" x1="${x(0)}" y1="${padT}" x2="${x(0)}" y2="${padT + data.length * rowH}"/>`;
+  data.forEach((d, i) => {
+    const yy = padT + i * rowH + 8, h = 24;
+    const left = Math.min(x(d.v), x(0)), w = Math.abs(x(d.v) - x(0));
+    s += `<rect x="${left}" y="${yy}" width="${w}" height="${h}" rx="3" fill="#b42318"/>`;
+    s += `<text class="glabel" x="${padL - 10}" y="${yy + 17}" text-anchor="end" style="font-size:13px;fill:#101828">${d.k}</text>`;
+    s += `<text class="vlabel" x="${x(0) + 10}" y="${yy + 17}" text-anchor="start" fill="#b42318">${fmt(d.v)}</text>`;
+  });
+  svg.innerHTML = s;
+}
+
+function line(id, pts, opts) {
+  const svg = document.getElementById(id);
+  const W = svg.viewBox.baseVal.width, H = svg.viewBox.baseVal.height;
+  const padL = 56, padR = 20, padT = 22, padB = 40;
+  const iw = W - padL - padR, ih = H - padT - padB;
+  const vals = pts.map(p => p.v);
+  const maxV = Math.max(0, ...vals);
+  const minV = Math.min(0, ...vals) * 1.18;
+  const span = (maxV - minV) || 1;
+  const x = i => padL + (i / (pts.length - 1)) * iw;
+  const y = v => padT + ih - ((v - minV) / span) * ih;
+  let s = "";
+  for (let i = 0; i <= 4; i++) {
+    const v = minV + span * i / 4, yy = y(v);
+    s += `<line class="axis" x1="${padL}" y1="${yy}" x2="${W - padR}" y2="${yy}"/>`;
+    s += `<text class="glabel" x="${padL - 8}" y="${yy + 4}" text-anchor="end">${Math.round(v)}</text>`;
+  }
+  s += `<line class="zero" x1="${padL}" y1="${y(0)}" x2="${W - padR}" y2="${y(0)}"/>`;
+  const path = pts.map((p, i) => `${i ? "L" : "M"}${x(i)},${y(p.v)}`).join(" ");
+  s += `<path d="${path}" fill="none" stroke="#b42318" stroke-width="2.5"/>`;
+  pts.forEach((p, i) => {
+    s += `<circle cx="${x(i)}" cy="${y(p.v)}" r="4" fill="#fff" stroke="#b42318" stroke-width="2.5"/>`;
+    const anchor = i === 0 ? "start" : (i === pts.length - 1 ? "end" : "middle");
+    const dx = i === 0 ? 6 : (i === pts.length - 1 ? -6 : 0);
+    s += `<text class="vlabel" x="${x(i) + dx}" y="${y(p.v) - 12}" text-anchor="${anchor}" fill="#b42318">${p.v.toFixed(0)}</text>`;
+    s += `<text class="glabel" x="${x(i)}" y="${H - padB + 18}" text-anchor="middle">${p.k}</text>`;
+  });
+  svg.innerHTML = s;
+}
+
+// ---- the numbers, from the notebook run ----
+bars("c1", [
+  { k: "Night", k2: "00:00–04:00", v: -21.52 },
+  { k: "Day", k2: "rest of day", v: 97.17 }
+]);
+
+bars("c2", [
+  { k: "Control", k2: "paid ₹25 fee", v: -8.31 },
+  { k: "Free delivery", k2: "₹0 fee", v: -32.91 }
+]);
+
+hbars("c3", [
+  { k: "Hyderabad", v: -52.14 },
+  { k: "Gurugram", v: -50.65 },
+  { k: "Mumbai", v: -9.41 },
+  { k: "Bengaluru", v: -1.77 }
+]);
+
+bars("c4", [
+  { k: "00–04", v: -21.52, c: "#b42318" },
+  { k: "04–08", v: 98.44 },
+  { k: "08–12", v: 97.48 },
+  { k: "12–16", v: 98.88 },
+  { k: "16–20", v: 97.48 },
+  { k: "20–24", v: 95.17 }
+]);
+
+line("c5", [
+  { k: "wk 40", v: -18.96 }, { k: "wk 41", v: -19.09 }, { k: "wk 42", v: -19.42 },
+  { k: "wk 43", v: -23.82 }, { k: "wk 44", v: -23.72 }, { k: "wk 45", v: -21.40 },
+  { k: "wk 46", v: -23.60 }, { k: "wk 47", v: -22.73 }
+]);
+
+bars("c6", [
+  { k: "Control", k2: "20,902 users", v: 0.650, lab: "0.650" },
+  { k: "Free delivery", k2: "21,098 users", v: 0.747, c: "#1f5fa8", lab: "0.747" }
+], { ticks: 3, decimals: 1, money: false });
+</script>
+</body>
+</html>
